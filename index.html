@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 2814 · Heritage Guide · Wars</title><meta name="description" content="Conflicts that redrew maps — and the peace that followed them.">
+<style>
+:root{--c:#991b1b;--soft:#fee2e2}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--soft);color:#1c1917}
+header{background:var(--c);color:#fff;padding:1.2rem}header h1{margin:.2rem 0;font-size:1.5rem}.icon{font-size:2.2rem}
+main{max-width:960px;margin:auto;padding:1rem;display:grid;gap:1rem}section{background:#fff;border-radius:14px;padding:1rem;box-shadow:0 2px 8px #0002}
+button,select,input,textarea{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid #a8a29e}button{background:var(--c);color:#fff;border:0;cursor:pointer;margin:.15rem}
+button.ghost{background:#fff;color:var(--c);border:1px solid var(--c)}button.done{opacity:.45}
+.card{border:1px solid #e7e5e4;border-radius:10px;padding:.7rem;margin:.5rem 0}label{display:block;margin:.4rem 0}
+textarea{width:100%;min-height:90px}footer{text-align:center;padding:1rem;color:#57534e}
+.layout1 section{border-left:6px solid var(--c)}.layout2 section{border-top:6px solid var(--c)}
+.layout3 main{max-width:760px}.layout3 section{border-radius:4px}.layout4 section{border:2px dashed var(--c)}
+.tl{border-left:4px solid var(--c);margin-left:.6rem;padding-left:1rem}.tl div{margin:.6rem 0}
+</style></head><body class="layout4">
+<header><div class="icon">⚔️</div><h1 id="h1"></h1><p id="tag"></p>
+<label>🌐 <select id="lang"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label></header>
+<main>
+<section><h2 id="toolH"></h2><div id="tool" data-tool="wars"></div></section>
+<section><h2 id="factsH"></h2><input id="q" type="search" style="width:100%"><div id="facts"></div></section>
+<section><h2 id="quizH"></h2><div id="quiz"></div><button id="check"></button> <strong id="score"></strong><div id="feedback"></div></section>
+<section><h2 id="notesH"></h2><textarea id="notes"></textarea><p id="saveNote"></p></section>
+</main><footer>ARA 2814 · <a href="https://allyxzs.github.io/ara2899/" id="home"></a></footer>
+<script>
+const D={"num": 2814, "role": 4, "theme": "wars", "kind": "timeline", "content": {"facts": [{"en": "Historians study causes, decisions and consequences of wars, not only battles and generals.", "es": "Los historiadores estudian las causas, decisiones y consecuencias de las guerras, no solo batallas y generales.", "pt": "Historiadores estudam causas, decisões e consequências das guerras, não apenas batalhas e generais."}, {"en": "Letters, diaries and photographs help show how wars affected ordinary people and families.", "es": "Cartas, diarios y fotografías ayudan a mostrar cómo las guerras afectaron a personas comunes y familias.", "pt": "Cartas, diários e fotografias ajudam a mostrar como as guerras afetaram pessoas comuns e famílias."}, {"en": "The Hundred Years' War between England and France lasted, with interruptions, for more than a century.", "es": "La Guerra de los Cien Años entre Inglaterra y Francia duró, con interrupciones, más de un siglo.", "pt": "A Guerra dos Cem Anos entre Inglaterra e França durou, com interrupções, mais de um século."}, {"en": "Peace treaties can end fighting, but they may also create new borders and new tensions.", "es": "Los tratados de paz pueden poner fin a los combates, pero también pueden crear nuevas fronteras y nuevas tensiones.", "pt": "Tratados de paz podem encerrar os combates, mas também podem criar novas fronteiras e novas tensões."}, {"en": "In the 20th century, international law and organisations such as the United Nations were created to help prevent wars.", "es": "En el siglo XX, el derecho internacional y organizaciones como las Naciones Unidas se crearon para ayudar a prevenir guerras.", "pt": "No século XX, o direito internacional e organizações como as Nações Unidas foram criados para ajudar a prevenir guerras."}, {"en": "Memorials and remembrance days honour those who died and invite reflection on the cost of war.", "es": "Los memoriales y días de recuerdo honran a quienes murieron e invitan a reflexionar sobre el coste de la guerra.", "pt": "Memoriais e dias de lembrança homenageiam os que morreram e convidam à reflexão sobre o custo da guerra."}], "items": [{"detail": {"en": "Athens and Sparta, with their allies, fought for dominance in the Greek world until 404 BC.", "es": "Atenas y Esparta, con sus aliados, lucharon por el dominio del mundo griego hasta el 404 a. C.", "pt": "Atenas e Esparta, com seus aliados, lutaram pelo domínio do mundo grego até 404 a.C."}, "name": {"en": "Peloponnesian War", "es": "Guerra del Peloponeso", "pt": "Guerra do Peloponeso"}, "year": -431}, {"detail": {"en": "Rome and Carthage fought over Sicily, beginning a long rivalry in the western Mediterranean.", "es": "Roma y Cartago lucharon por Sicilia, iniciando una larga rivalidad en el Mediterráneo occidental.", "pt": "Roma e Cartago lutaram pela Sicília, iniciando uma longa rivalidade no Mediterrâneo ocidental."}, "name": {"en": "First Punic War", "es": "Primera Guerra Púnica", "pt": "Primeira Guerra Púnica"}, "year": -264}, {"detail": {"en": "England and France fought a long series of conflicts over land and the French crown.", "es": "Inglaterra y Francia libraron una larga serie de conflictos por tierras y por la corona francesa.", "pt": "Inglaterra e França travaram uma longa série de conflitos por terras e pela coroa francesa."}, "name": {"en": "Hundred Years' War", "es": "Guerra de los Cien Años", "pt": "Guerra dos Cem Anos"}, "year": 1337}, {"detail": {"en": "A devastating war in Central Europe, involving religion and the balance of power, ended in 1648.", "es": "Una guerra devastadora en Europa Central, que implicó la religión y el equilibrio de poder, terminó en 1648.", "pt": "Uma guerra devastadora na Europa Central, envolvendo religião e equilíbrio de poder, terminou em 1648."}, "name": {"en": "Thirty Years' War", "es": "Guerra de los Treinta Años", "pt": "Guerra dos Trinta Anos"}, "year": 1618}, {"detail": {"en": "A global conflict centred in Europe that reshaped empires, borders and societies by 1918.", "es": "Un conflicto global centrado en Europa que remodeló imperios, fronteras y sociedades hasta 1918.", "pt": "Um conflito global centrado na Europa que remodelou impérios, fronteiras e sociedades até 1918."}, "name": {"en": "First World War", "es": "Primera Guerra Mundial", "pt": "Primeira Guerra Mundial"}, "year": 1914}, {"detail": {"en": "The largest conflict in history, fought across Europe, Asia, Africa and the oceans until 1945.", "es": "El mayor conflicto de la historia, librado en Europa, Asia, África y los océanos hasta 1945.", "pt": "O maior conflito da história, travado na Europa, Ásia, África e nos oceanos até 1945."}, "name": {"en": "Second World War", "es": "Segunda Guerra Mundial", "pt": "Segunda Guerra Mundial"}, "year": 1939}], "name": {"en": "Wars", "es": "Guerras", "pt": "Guerras"}, "quiz": [{"answer": 1, "options": [{"en": "Athens", "es": "Atenas", "pt": "Atenas"}, {"en": "Carthage", "es": "Cartago", "pt": "Cartago"}, {"en": "Babylon", "es": "Babilonia", "pt": "Babilônia"}], "q": {"en": "The Punic Wars were fought mainly between Rome and which city?", "es": "¿Las Guerras Púnicas se libraron principalmente entre Roma y qué ciudad?", "pt": "As Guerras Púnicas foram travadas principalmente entre Roma e qual cidade?"}}, {"answer": 2, "options": [{"en": "1914", "es": "1914", "pt": "1914"}, {"en": "1929", "es": "1929", "pt": "1929"}, {"en": "1939", "es": "1939", "pt": "1939"}], "q": {"en": "In which year did the Second World War begin in Europe?", "es": "¿En qué año comenzó la Segunda Guerra Mundial en Europa?", "pt": "Em que ano começou a Segunda Guerra Mundial na Europa?"}}, {"answer": 0, "options": [{"en": "An agreement to stop fighting", "es": "Un acuerdo para dejar de luchar", "pt": "Um acordo para parar de lutar"}, {"en": "A type of fortress", "es": "Un tipo de fortaleza", "pt": "Um tipo de fortaleza"}, {"en": "A military parade", "es": "Un desfile militar", "pt": "Um desfile militar"}], "q": {"en": "What is an armistice?", "es": "¿Qué es un armisticio?", "pt": "O que é um armistício?"}}], "tagline": {"en": "Conflicts that redrew maps — and the peace that followed them.", "es": "Conflictos que redibujaron mapas, y la paz que vino después de ellos.", "pt": "Conflitos que redesenharam mapas — e a paz que veio depois deles."}, "terms": [{"def": {"en": "An agreement between opposing sides to stop fighting, at least for a time.", "es": "Un acuerdo entre bandos opuestos para dejar de luchar, al menos por un tiempo.", "pt": "Um acordo entre lados opostos para parar de lutar, pelo menos por um tempo."}, "term": {"en": "Armistice", "es": "Armisticio", "pt": "Armistício"}}, {"def": {"en": "A formal agreement between states, for example to end a war or set borders.", "es": "Un acuerdo formal entre Estados, por ejemplo para terminar una guerra o fijar fronteras.", "pt": "Um acordo formal entre Estados, por exemplo para encerrar uma guerra ou definir fronteiras."}, "term": {"en": "Treaty", "es": "Tratado", "pt": "Tratado"}}, {"def": {"en": "An agreement between states or groups to support each other, often in defence.", "es": "Un acuerdo entre Estados o grupos para apoyarse mutuamente, a menudo en defensa.", "pt": "Um acordo entre Estados ou grupos para se apoiarem, muitas vezes na defesa."}, "term": {"en": "Alliance", "es": "Alianza", "pt": "Aliança"}}, {"def": {"en": "The area where opposing forces meet and fight.", "es": "La zona donde las fuerzas opuestas se encuentran y luchan.", "pt": "A área onde forças opostas se encontram e lutam."}, "term": {"en": "Front", "es": "Frente de batalla", "pt": "Frente de batalha"}}]}, "str": {"en": {"facts": "History facts", "search": "Search facts…", "quiz": "Quiz", "score": "Score", "check": "Check answers", "tool": "Theme tool", "notes": "My notes", "fav": "Favorite", "save": "Saved locally in your browser.", "correct": "Correct!", "wrong": "Not quite.", "home": "Catalog hub", "timeline": "Timeline", "bce": "BCE", "ce": "CE", "clickOrder": "Click the entries from oldest to newest.", "reset": "Reset", "wellDone": "Perfect order!", "tryAgain": "Not yet — keep going.", "yearsBetween": "Years between the two selected entries:", "pickTwo": "Pick two entries", "add": "Add", "title": "Title", "year": "Year", "detail": "Detail", "records": "My records", "remove": "Remove", "plan": "My plan", "generate": "Generate", "result": "Result", "checklist": "Checklist", "layers": "Layers, youngest first — click in that order:", "distance": "Distance (km)", "speed": "Speed (km/day)", "days": "Estimated days:", "scaleCm": "Map distance (cm)", "scaleRatio": "Scale 1 :", "realKm": "Real distance (km):", "base": "Base side (m)", "height": "Height (m)", "volume": "Volume (m³):", "slope": "Slope angle (°):", "person": "Person", "parent": "Parent / ancestor", "tradition": "Tradition", "when": "When / occasion", "coin": "Coin / piece", "origin": "Origin", "story": "Story seed", "transcribe": "Copy the term exactly:", "verify": "Verify", "exact": "Exact copy!", "differs": "Different — compare letter by letter."}, "pt": {"facts": "Fatos históricos", "search": "Buscar fatos…", "quiz": "Quiz", "score": "Pontos", "check": "Conferir respostas", "tool": "Ferramenta do tema", "notes": "Minhas notas", "fav": "Favorito", "save": "Salvo localmente no seu navegador.", "correct": "Correto!", "wrong": "Não foi dessa vez.", "home": "Hub catálogo", "timeline": "Linha do tempo", "bce": "a.C.", "ce": "d.C.", "clickOrder": "Clique nas entradas da mais antiga para a mais recente.", "reset": "Reiniciar", "wellDone": "Ordem perfeita!", "tryAgain": "Ainda não — continue.", "yearsBetween": "Anos entre as duas entradas selecionadas:", "pickTwo": "Escolha duas entradas", "add": "Adicionar", "title": "Título", "year": "Ano", "detail": "Detalhe", "records": "Meus registros", "remove": "Remover", "plan": "Meu plano", "generate": "Gerar", "result": "Resultado", "checklist": "Checklist", "layers": "Camadas, da mais recente para a mais antiga — clique nessa ordem:", "distance": "Distância (km)", "speed": "Velocidade (km/dia)", "days": "Dias estimados:", "scaleCm": "Distância no mapa (cm)", "scaleRatio": "Escala 1 :", "realKm": "Distância real (km):", "base": "Lado da base (m)", "height": "Altura (m)", "volume": "Volume (m³):", "slope": "Ângulo de inclinação (°):", "person": "Pessoa", "parent": "Pai/mãe ou ancestral", "tradition": "Tradição", "when": "Quando / ocasião", "coin": "Moeda / peça", "origin": "Origem", "story": "Semente de história", "transcribe": "Copie o termo exatamente:", "verify": "Verificar", "exact": "Cópia exata!", "differs": "Diferente — compare letra a letra."}, "es": {"facts": "Datos históricos", "search": "Buscar datos…", "quiz": "Cuestionario", "score": "Puntos", "check": "Revisar respuestas", "tool": "Herramienta del tema", "notes": "Mis notas", "fav": "Favorito", "save": "Guardado localmente en tu navegador.", "correct": "¡Correcto!", "wrong": "No es esa.", "home": "Hub catálogo", "timeline": "Línea de tiempo", "bce": "a. C.", "ce": "d. C.", "clickOrder": "Haz clic en las entradas de la más antigua a la más reciente.", "reset": "Reiniciar", "wellDone": "¡Orden perfecto!", "tryAgain": "Todavía no — sigue.", "yearsBetween": "Años entre las dos entradas elegidas:", "pickTwo": "Elige dos entradas", "add": "Añadir", "title": "Título", "year": "Año", "detail": "Detalle", "records": "Mis registros", "remove": "Quitar", "plan": "Mi plan", "generate": "Generar", "result": "Resultado", "checklist": "Lista", "layers": "Capas, de la más reciente a la más antigua — haz clic en ese orden:", "distance": "Distancia (km)", "speed": "Velocidad (km/día)", "days": "Días estimados:", "scaleCm": "Distancia en el mapa (cm)", "scaleRatio": "Escala 1 :", "realKm": "Distancia real (km):", "base": "Lado de la base (m)", "height": "Altura (m)", "volume": "Volumen (m³):", "slope": "Ángulo de inclinación (°):", "person": "Persona", "parent": "Padre/madre o ancestro", "tradition": "Tradición", "when": "Cuándo / ocasión", "coin": "Moneda / pieza", "origin": "Origen", "story": "Semilla de historia", "transcribe": "Copia el término exactamente:", "verify": "Verificar", "exact": "¡Copia exacta!", "differs": "Diferente — compara letra a letra."}}, "toolTitle": {"en": "War timeline", "pt": "Linha do tempo das guerras", "es": "Línea de tiempo de guerras"}, "roleNames": {"en": "Heritage Guide", "pt": "Guia do Patrimônio", "es": "Guía del Patrimonio"}};
+const NS='ara2814:';
+let lang=localStorage.getItem(NS+'lang')||'en';
+const $=id=>document.getElementById(id);
+const S=()=>D.str[lang], C=()=>D.content;
+const fmtY=y=>y<0?Math.abs(y)+' '+S().bce:y+' '+S().ce;
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function timelineHTML(){return '<div class="tl">'+[...C().items].sort((a,b)=>a.year-b.year).map(i=>`<div><strong>${fmtY(i.year)}</strong> — ${escH(i.name[lang])}<br><small>${escH(i.detail[lang])}</small></div>`).join('')+'</div>'}
+function tool(){
+ const el=$('tool'), k=D.kind;
+ if(k==='timeline'){
+  const order=[...C().items.keys()].sort((a,b)=>C().items[a].year-C().items[b].year);
+  let picked=[];
+  el.innerHTML=`<p>${S().clickOrder}</p><div id="btns"></div><p id="msg"></p><button id="rst" class="ghost">${S().reset}</button>
+  <h3>${S().timeline}</h3>${timelineHTML()}
+  <h3>${S().pickTwo}</h3><select id="a">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${fmtY(i.year)})</option>`).join('')}</select>
+  <select id="b">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${fmtY(i.year)})</option>`).join('')}</select>
+  <p id="diff"></p>`;
+  const shuffled=[...C().items.keys()].sort(()=>0.5-Math.random());
+  const draw=()=>{$('btns').innerHTML=shuffled.map(x=>`<button data-x="${x}" class="${picked.includes(x)?'done':''}">${escH(C().items[x].name[lang])}</button>`).join('');
+   $('btns').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=+b.dataset.x;if(picked.includes(x))return;picked.push(x);
+    $('msg').textContent=picked.length<order.length?S().tryAgain:(JSON.stringify(picked)===JSON.stringify(order)?S().wellDone:S().tryAgain);draw()})};
+  draw();$('rst').onclick=()=>{picked=[];$('msg').textContent='';draw()};
+  const upd=()=>{$('diff').textContent=S().yearsBetween+' '+Math.abs(C().items[$('a').value].year-C().items[$('b').value].year)};
+  $('a').onchange=upd;$('b').onchange=upd;$('b').selectedIndex=C().items.length-1;upd();
+ }
+ else if(k==='plan'){
+  const done=JSON.parse(localStorage.getItem(NS+'plan')||'[]');
+  el.innerHTML=`<label>${S().title} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${fmtY(i.year)})</option>`).join('')}</select></label>
+  <div class="card" id="selInfo"></div><h3>${S().checklist}</h3>`+
+  C().terms.map((t,x)=>`<label><input type="checkbox" class="ck" value="${x}" ${done.includes(x)?'checked':''}> <strong>${escH(t.term[lang])}</strong> — ${escH(t.def[lang])}</label>`).join('')+
+  `<button id="gen">${S().generate}</button><div class="card" id="out"></div>`;
+  const info=()=>{const i=C().items[$('sel').value];$('selInfo').innerHTML=`<strong>${escH(i.name[lang])}</strong> (${fmtY(i.year)})<br>${escH(i.detail[lang])}`};
+  $('sel').onchange=info;info();
+  el.querySelectorAll('.ck').forEach(x=>x.onchange=()=>localStorage.setItem(NS+'plan',JSON.stringify([...el.querySelectorAll('.ck:checked')].map(y=>+y.value))));
+  $('gen').onclick=()=>{const i=C().items[$('sel').value];const steps=[...el.querySelectorAll('.ck:checked')].map(y=>C().terms[y.value].term[lang]);
+   $('out').textContent=S().plan+': '+i.name[lang]+' ('+fmtY(i.year)+') — '+steps.join(' → ')};
+ }
+ else if(k==='log'){
+  el.innerHTML=`<label>${S().title} <input id="t1"></label><label>${S().year} <input id="t2" type="number"></label>
+  <label>${S().detail} <input id="t3"></label><button id="add">${S().add}</button><h3>${S().records}</h3><ul id="list"></ul>
+  <h3>${S().timeline}</h3>${timelineHTML()}`;
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.t)}</strong> ${r.y?fmtY(+r.y):''} — ${escH(r.d)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'log',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   a.push({t:$('t1').value,y:$('t2').value,d:$('t3').value});localStorage.setItem(NS+'log',JSON.stringify(a));$('t1').value=$('t2').value=$('t3').value='';draw()};
+  draw();
+ }
+ else if(k==='scale'){
+  el.innerHTML=`<label>${S().scaleCm} <input id="cm" type="number" value="5" min="0" step="0.1"></label>
+  <label>${S().scaleRatio} <input id="ratio" type="number" value="1000000" min="1"></label><p id="out"></p>
+  <h3>${S().timeline}</h3>${timelineHTML()}`;
+  const upd=()=>{$('out').textContent=S().realKm+' '+(($('cm').value*$('ratio').value)/100000).toLocaleString()};
+  $('cm').oninput=upd;$('ratio').oninput=upd;upd();
+ }
+ else if(k==='geometry'){
+  el.innerHTML=`<label>${S().base} <input id="base" type="number" value="230" min="1"></label>
+  <label>${S().height} <input id="h" type="number" value="147" min="1"></label><p id="out"></p>
+  <h3>${S().timeline}</h3>${timelineHTML()}`;
+  const upd=()=>{const b=+$('base').value,h=+$('h').value;const vol=(b*b*h/3).toLocaleString(undefined,{maximumFractionDigits:0});
+   const ang=(Math.atan(h/(b/2))*180/Math.PI).toFixed(1);$('out').textContent=S().volume+' '+vol+' · '+S().slope+' '+ang};
+  $('base').oninput=upd;$('h').oninput=upd;upd();
+ }
+ else if(k==='voyage'){
+  el.innerHTML=`<label>${S().distance} <input id="dist" type="number" value="6000" min="0"></label>
+  <label>${S().speed} <input id="spd" type="number" value="150" min="1"></label><p id="out"></p>
+  <h3>${S().timeline}</h3>${timelineHTML()}`;
+  const upd=()=>{$('out').textContent=S().days+' '+Math.ceil($('dist').value/Math.max(1,$('spd').value))};
+  $('dist').oninput=upd;$('spd').oninput=upd;upd();
+ }
+ else if(k==='transcribe'){
+  const t=C().terms[Math.floor(Math.random()*C().terms.length)];
+  el.innerHTML=`<p>${S().transcribe}</p><div class="card"><strong id="target">${escH(t.term[lang])}</strong><br><small>${escH(t.def[lang])}</small></div>
+  <input id="inp" style="width:100%"><button id="ver">${S().verify}</button><p id="out"></p><h3>${S().timeline}</h3>${timelineHTML()}`;
+  $('ver').onclick=()=>{$('out').textContent=$('inp').value.trim()===t.term[lang]?S().exact:S().differs};
+ }
+ else if(k==='strata'){
+  const layers=[...C().items].sort((a,b)=>b.year-a.year);let picked=[];
+  el.innerHTML=`<p>${S().layers}</p><div id="btns"></div><p id="msg"></p><button id="rst" class="ghost">${S().reset}</button><h3>${S().timeline}</h3>${timelineHTML()}`;
+  const shuffled=[...layers].sort(()=>0.5-Math.random());
+  const draw=()=>{$('btns').innerHTML=shuffled.map(i=>`<button data-n="${escH(i.name.en)}" class="${picked.includes(i.name.en)?'done':''}">${escH(i.name[lang])}</button>`).join('');
+   $('btns').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(picked.includes(b.dataset.n))return;picked.push(b.dataset.n);
+    const ok=JSON.stringify(picked)===JSON.stringify(layers.slice(0,picked.length).map(i=>i.name.en));
+    $('msg').textContent=picked.length===layers.length&&ok?S().wellDone:S().tryAgain;draw()})};
+  draw();$('rst').onclick=()=>{picked=[];$('msg').textContent='';draw()};
+ }
+ else if(k==='story'){
+  el.innerHTML=`<label>${S().title} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])}</option>`).join('')}</select></label>
+  <button id="gen">${S().generate}</button><div class="card" id="out"></div>`;
+  $('gen').onclick=()=>{const i=C().items[$('sel').value];const t=C().terms[Math.floor(Math.random()*C().terms.length)];
+   const f=C().facts[Math.floor(Math.random()*C().facts.length)][lang];
+   $('out').textContent=S().story+': '+i.name[lang]+' ('+fmtY(i.year)+'). '+i.detail[lang]+' '+t.term[lang]+': '+t.def[lang]+' '+f};
+ }
+}
+function render(){
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;$('lang').value=lang;
+ $('h1').textContent=`ARA ${D.num} · ${D.roleNames[lang]} · ${C().name[lang]}`;$('tag').textContent=C().tagline[lang];
+ $('toolH').textContent=S().tool+': '+D.toolTitle[lang];$('factsH').textContent=S().facts;$('q').placeholder=S().search;
+ $('quizH').textContent=S().quiz;$('check').textContent=S().check;$('notesH').textContent=S().notes;$('saveNote').textContent=S().save;$('home').textContent=S().home;
+ const favs=JSON.parse(localStorage.getItem(NS+'favs')||'[]');
+ const drawFacts=()=>{const q=$('q').value.toLowerCase();$('facts').innerHTML=C().facts.map((f,i)=>({f,i})).filter(x=>x.f[lang].toLowerCase().includes(q)).map(x=>`<div class="card">${escH(x.f[lang])} <button data-fav="${x.i}">${favs.includes(x.i)?'★':'☆'} ${S().fav}</button></div>`).join('');
+  $('facts').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;const a=JSON.parse(localStorage.getItem(NS+'favs')||'[]');const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);localStorage.setItem(NS+'favs',JSON.stringify(a));render()})};
+ $('q').oninput=drawFacts;drawFacts();
+ $('quiz').innerHTML=C().quiz.map((qq,i)=>`<div class="card"><p>${escH(qq.q[lang])}</p>${qq.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${escH(o[lang])}</label>`).join('')}</div>`).join('');
+ $('score').textContent=S().score+': '+(localStorage.getItem(NS+'score')||'0');
+ tool();
+}
+$('check').onclick=()=>{let sc=0;const fb=C().quiz.map((qq,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);const ok=sel&&+sel.value===qq.answer;if(ok)sc++;return (i+1)+'. '+(ok?S().correct:S().wrong)});localStorage.setItem(NS+'score',sc);$('score').textContent=S().score+': '+sc+'/3';$('feedback').innerHTML=fb.join('<br>')};
+$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem(NS+'lang',lang);render()};
+$('notes').value=localStorage.getItem(NS+'notes')||'';$('notes').oninput=e=>localStorage.setItem(NS+'notes',e.target.value);
+render();
+</script></body></html>
